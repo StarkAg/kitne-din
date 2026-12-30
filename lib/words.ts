@@ -66,7 +66,7 @@ export function noteOf(text: string, lang: Lang) {
 
 export const T = {
   hi: {
-    brand: "कितने दिन", other: "English",
+    brand: "सही रिचार्ज", other: "English",
     nav: { check: "लुट रहे हो?", calls: "सिर्फ़ कॉल", data: "खुला डेटा" },
     skip: "सीधे जवाब पर जाओ",
     h1: "अपनी ज़रूरत का सही प्लान चुनो", sub: "Jio और Airtel का प्रचार हटाकर, सिर्फ़ दाम, दिन और डेटा।", who: "Jio या Airtel, सस्ता कौन?",
@@ -122,7 +122,7 @@ export const T = {
     ticker: "28 दिन में सबसे सस्ते प्लान", stop: "चलती पट्टी रोको", go: "पट्टी चलाओ", madeBy: "StarkAg ने बनाया, GitHub पर देखो",
   },
   en: {
-    brand: "Kitne Din", other: "हिन्दी",
+    brand: "Sahi Recharge", other: "हिन्दी",
     nav: { check: "Overpaying?", calls: "Calls only", data: "Open data" },
     skip: "Go straight to the answer",
     h1: "Choose the best plan for your needs", sub: "Jio and Airtel plans, minus the marketing.", who: "Jio or Airtel, who is cheaper?",

@@ -39,7 +39,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ key: strin
     <div style={{ display: "flex", flexDirection: "column", width: 1200, height: 630, backgroundColor: "#fff", color: "#14151A", fontFamily: "Khand" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 120, padding: "0 48px" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {lang === "hi" ? <img alt="" {...lettering(brand, 96)} /> : <div style={{ display: "flex", fontSize: 68, paddingTop: 12 }}>Kitne Din</div>}
+        {lang === "hi" ? <img alt="" {...lettering(brand, 96)} /> : <div style={{ display: "flex", fontSize: 68, paddingTop: 12 }}>Sahi Recharge</div>}
         <div style={{ display: "flex", fontSize: 40, paddingTop: 10 }}>{sameDays ? "" : `28 days: ${rupees(per28(sides[0]))} / ${rupees(per28(sides[1]))}`}</div>
       </div>
       <div style={{ display: "flex" }}>{sides.map(side)}</div>

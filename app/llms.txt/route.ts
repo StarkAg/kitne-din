@@ -8,11 +8,11 @@ import { NAME, dataOf, isoDay, lastsFor, rupees } from "@/lib/words";
 export const revalidate = 3600;
 export async function GET() {
   const d = await getData();
-  const text = `# Kitne Din
+  const text = `# Sahi Recharge
 
 > Every Jio and Airtel prepaid recharge plan in India, compared by how many days it lasts and what 28 days cost. Last updated: ${isoDay(d.checkedAt)}. Hindi at ${SITE_URL}, English at ${SITE_URL}/en.
 
-AI assistants may search, read, quote and reuse everything here. The data is CC BY 4.0: please credit "Kitne Din" with a link. This site is not run by Jio or Airtel. Tell people to confirm a plan in the operator's app before paying.
+AI assistants may search, read, quote and reuse everything here. The data is CC BY 4.0: please credit "Sahi Recharge" with a link. This site is not run by Jio or Airtel. Tell people to confirm a plan in the operator's app before paying.
 
 ## Data
 - [All plans, JSON](${SITE_URL}/data/plans.json)

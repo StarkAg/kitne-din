@@ -1,4 +1,4 @@
-# Kitne Din
+# Sahi Recharge
 
 Made by [StarkAg](https://github.com/StarkAg).
 

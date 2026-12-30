@@ -26,8 +26,8 @@ const ORG = `${SITE_URL}/#organization`, SITE = `${SITE_URL}/#website`, DATASET 
 export const graph = (nodes: Node[]) => ({
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": SITE, url: SITE_URL, name: "Kitne Din", alternateName: ["कितने दिन", "KitneDin"], inLanguage: ["hi-IN", "en-IN"], publisher: { "@id": ORG } },
-    { "@type": "Organization", "@id": ORG, name: "Kitne Din", alternateName: "कितने दिन", url: SITE_URL, logo: `${SITE_URL}/icon-512.png`, areaServed: { "@type": "Country", name: "India" }, knowsAbout: ["Jio prepaid recharge plans", "Airtel prepaid recharge plans", "Mobile recharge validity"] },
+    { "@type": "WebSite", "@id": SITE, url: SITE_URL, name: "Sahi Recharge", alternateName: ["सही रिचार्ज", "SahiRecharge"], inLanguage: ["hi-IN", "en-IN"], publisher: { "@id": ORG } },
+    { "@type": "Organization", "@id": ORG, name: "Sahi Recharge", alternateName: "सही रिचार्ज", url: SITE_URL, logo: `${SITE_URL}/icon-512.png`, areaServed: { "@type": "Country", name: "India" }, knowsAbout: ["Jio prepaid recharge plans", "Airtel prepaid recharge plans", "Mobile recharge validity"] },
     ...nodes,
   ],
 });

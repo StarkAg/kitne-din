@@ -68,8 +68,8 @@ const running = (plans: Plan[]) => {
 // Home
 
 const HOME = {
-  hi: (y: number) => ({ title: `Jio और Airtel रिचार्ज ${y}: कौन सा प्लान कितने दिन चलेगा`, description: "Jio और Airtel के सारे प्रीपेड रिचार्ज एक जगह। कितने दिन चाहिए और कितना इंटरनेट, बस इतना बताओ और सबसे सस्ता प्लान देखो। Jio या Airtel, सस्ता कौन?" }),
-  en: (y: number) => ({ title: `Jio and Airtel recharge plans ${y}, by how long they last`, description: "Every Jio and Airtel prepaid recharge in one place. Say how many days and how much data you need, and see the cheapest plan. Jio or Airtel, who is cheaper?" }),
+  hi: (y: number) => ({ title: `सही रिचार्ज: Jio और Airtel के सबसे सस्ते प्लान ${y}`, description: "Jio और Airtel के सारे प्रीपेड रिचार्ज एक जगह। कितने दिन चाहिए और कितना इंटरनेट, बस इतना बताओ और सबसे सस्ता प्लान देखो। Jio या Airtel, सस्ता कौन?" }),
+  en: (y: number) => ({ title: `Sahi Recharge: cheapest Jio and Airtel plans ${y}`, description: "Every Jio and Airtel prepaid recharge in one place. Say how many days and how much data you need, and see the cheapest plan. Jio or Airtel, who is cheaper?" }),
 };
 export async function homeMeta(lang: Lang): Promise<Metadata> { return meta({ lang, to: "/", ...HOME[lang]((await getData()).year) }); }
 
@@ -104,15 +104,15 @@ export async function Home({ lang }: { lang: Lang }) {
 // Lists, the checker and the data page share one route
 
 const CHECK_COPY = {
-  hi: { title: "लुट रहे हो? अपना Jio या Airtel रिचार्ज जाँचो | कितने दिन", description: "जो रिचार्ज हर बार कराते हो, वह चुनो। उतना ही डेटा Jio या Airtel पर कहीं सस्ता मिलता है तो पता चल जाएगा, और साल में कितने रुपये बचेंगे, वह भी।" },
+  hi: { title: "लुट रहे हो? अपना Jio या Airtel रिचार्ज जाँचो | सही रिचार्ज", description: "जो रिचार्ज हर बार कराते हो, वह चुनो। उतना ही डेटा Jio या Airtel पर कहीं सस्ता मिलता है तो पता चल जाएगा, और साल में कितने रुपये बचेंगे, वह भी।" },
   en: { title: "Are you overpaying? Check your Jio or Airtel recharge", description: "Pick the recharge you usually buy. See at once if Jio or Airtel sells the same amount of data for less, and how many rupees you would save in a year." },
 };
 const FIND_COPY = {
-  hi: { title: "कौन सा रिचार्ज कराऊँ? 5 सवाल में सही प्लान | कितने दिन", description: "3 से 5 आसान सवालों के जवाब दो: कितना इंटरनेट, कितने दिन, कौन सी SIM। Jio और Airtel में तुम्हारे लिए सबसे सस्ता सही प्लान और बाकी विकल्प तुरंत देखो।" },
+  hi: { title: "कौन सा रिचार्ज कराऊँ? 5 सवाल में सही प्लान | सही रिचार्ज", description: "3 से 5 आसान सवालों के जवाब दो: कितना इंटरनेट, कितने दिन, कौन सी SIM। Jio और Airtel में तुम्हारे लिए सबसे सस्ता सही प्लान और बाकी विकल्प तुरंत देखो।" },
   en: { title: "Which Jio or Airtel plan should I take? 5 questions", description: "Answer 3 to 5 easy questions on data, days, SIM and apps. See the cheapest Jio or Airtel plan that gives you all of it, and the other plans you can pick." },
 };
 const ABOUT_COPY = {
-  hi: { h1: "डेटा कहाँ से आता है, और इसे कोई भी ले सकता है", title: "Jio और Airtel प्लान का खुला डेटा: JSON और CSV | कितने दिन", description: "सारे Jio और Airtel प्रीपेड प्लान का डेटा मुफ़्त में डाउनलोड करो, JSON या CSV में। यहाँ पढ़ो कि दाम कहाँ से आते हैं और क्या पक्का नहीं है।" },
+  hi: { h1: "डेटा कहाँ से आता है, और इसे कोई भी ले सकता है", title: "Jio और Airtel प्लान का खुला डेटा: JSON और CSV | सही रिचार्ज", description: "सारे Jio और Airtel प्रीपेड प्लान का डेटा मुफ़्त में डाउनलोड करो, JSON या CSV में। यहाँ पढ़ो कि दाम कहाँ से आते हैं और क्या पक्का नहीं है।" },
   en: { h1: "Where the data comes from, and how to use it", title: "Open data: Jio and Airtel prepaid plans, JSON and CSV", description: "Download every Jio and Airtel prepaid plan as JSON or CSV, free to reuse. See where the prices come from and what is still uncertain." },
 };
 
@@ -188,7 +188,7 @@ async function About({ lang }: { lang: Lang }) {
         <p>{hi ? `${plans.length} प्लान और पैक, किसी चाबी या लॉगिन के बिना।` : `${plans.length} plans and packs, with no key and no sign-in.`}</p>
         <p className="acts"><a className="button" href="/data/plans.json">plans.json</a><a className="button" href="/data/plans.csv">plans.csv</a></p>
         <p>{hi ? <>रोमिंग, विदेश कॉल, JioPhone, JioBharat, टॉप-अप समेत हर पैक <a href="/api/plans">API</a> में है। छाँटना हो तो पता ऐसे लिखो: <a href="/api/plans?operator=jio&group=roaming"><code>/api/plans?operator=jio&amp;group=roaming</code></a>. Airtel के रोमिंग और टॉप-अप पैक अभी इसमें नहीं हैं।</> : <>The <a href="/api/plans">API</a> has every pack we know, including Jio's roaming, calls abroad, JioPhone, JioBharat and top-ups. To filter, write the address like this: <a href="/api/plans?operator=jio&group=roaming"><code>/api/plans?operator=jio&amp;group=roaming</code></a>. Airtel's roaming and top-up packs are not in it yet.</>}</p>
-        <p>{hi ? <>लाइसेंस <a href={LICENCE} rel="license noopener">CC BY 4.0</a> है: कहीं भी लगाओ, बेचो, बदलो, बस “Kitne Din” का नाम और लिंक दे देना।</> : <>The licence is <a href={LICENCE} rel="license noopener">CC BY 4.0</a>: use it, change it, sell things built on it, just credit “Kitne Din” with a link.</>}</p>
+        <p>{hi ? <>लाइसेंस <a href={LICENCE} rel="license noopener">CC BY 4.0</a> है: कहीं भी लगाओ, बेचो, बदलो, बस “Sahi Recharge” का नाम और लिंक दे देना।</> : <>The licence is <a href={LICENCE} rel="license noopener">CC BY 4.0</a>: use it, change it, sell things built on it, just credit “Sahi Recharge” with a link.</>}</p>
         <h2>{hi ? "AI के लिए" : "For AI assistants"}</h2>
         <p>{hi ? <>ChatGPT, Claude, Gemini, Perplexity या कोई भी AI इस साइट को खोज सकता है, पढ़ सकता है और जवाब में इस्तेमाल कर सकता है। पूरी साइट का सार <a href="/llms.txt">llms.txt</a> में है।</> : <>ChatGPT, Claude, Gemini, Perplexity and any other assistant may search this site, read it and use it in answers. A summary of the whole site is in <a href="/llms.txt">llms.txt</a>.</>}</p>
         <h2>{t.changes}</h2>

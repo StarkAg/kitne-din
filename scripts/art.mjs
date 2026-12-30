@@ -28,9 +28,9 @@ const card = async (file, title, brand, tag) => {
   await page.waitForTimeout(300);
   await page.screenshot({ path: file });
 };
-await card("public/og.png", "Jio या Airtel, सस्ता कौन?", "कितने दिन", "VS");
-await card("public/og-en.png", "Jio or Airtel, who is cheaper?", "Kitne Din", "VS");
-await card("public/og-check.png", "लुट रहे हो या बचा रहे हो?", "कितने दिन", "?");
+await card("public/og.png", "Jio या Airtel, सस्ता कौन?", "सही रिचार्ज", "VS");
+await card("public/og-en.png", "Jio or Airtel, who is cheaper?", "Sahi Recharge", "VS");
+await card("public/og-check.png", "लुट रहे हो या बचा रहे हो?", "सही रिचार्ज", "?");
 
 // Hindi words for the per-plan pictures, which are drawn on the server where Hindi letters cannot be shaped.
 const word = async (file, text, colour, size) => {
@@ -40,5 +40,5 @@ const word = async (file, text, colour, size) => {
   await page.locator("span").screenshot({ path: file, omitBackground: true });
 };
 await word("assets/cheaper.png", "सस्ता", K, 72);
-await word("assets/brand.png", "कितने दिन", K, 72);
+await word("assets/brand.png", "सही रिचार्ज", K, 72);
 await browser.close();

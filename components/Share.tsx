@@ -42,7 +42,7 @@ async function picture({ title, sub, sides, url, brand }: Card): Promise<File> {
   c.textAlign = "left"; write(brand, 48, 1252, 84, 500, INK);
   c.textAlign = "right"; write(new URL(url).host, W - 48, 1246, 44, 560, INK, body);
   const blob = await new Promise<Blob>((ok, no) => cv.toBlob((b) => (b ? ok(b) : no(new Error("no picture"))), "image/png"));
-  return new File([blob], "kitne-din.png", { type: "image/png" });
+  return new File([blob], "sahi-recharge.png", { type: "image/png" });
 }
 
 /** Phones open their own share sheet with the picture. A computer saves it. */

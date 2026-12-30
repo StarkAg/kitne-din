@@ -9,7 +9,7 @@ const row = (p: Plan) => ({
   operator: NAME[p.operator], price: p.price, kind: p.kind, validity: p.validity, days: p.days, data: p.data, gb: p.gb, extraGb: p.extraGb, sms: p.sms, fiveG: p.fiveG, apps: p.apps,
   costPer28Days: p.kind === "plan" ? Math.round(per28(p)) : null, where: p.where, note: p.note, url: p.kind === "plan" ? `${SITE_URL}/en/plans/${p.key}` : `${SITE_URL}/en/data-packs`,
 });
-export const CREDIT = `Kitne Din, ${SITE_URL}`;
+export const CREDIT = `Sahi Recharge, ${SITE_URL}`;
 export const asJson = (d: Data) => ({
   name: "Jio and Airtel prepaid recharge plans", licence: "CC BY 4.0", credit: CREDIT, currency: "INR", lastChecked: isoDay(d.checkedAt),
   checks: d.checks.map((c) => ({ operator: NAME[c.operator], lastChecked: isoDay(c.checkedAt), pricesWithoutConfirmedDetails: c.unknown })),
