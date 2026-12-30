@@ -18,6 +18,7 @@ export function Picker({ plans, lang, checked, site }: { plans: Plan[]; lang: La
     <section className="hero">
       <div className="wrap ask">
         <h1>{t.h1}</h1>
+        <p className="lead">{t.sub}</p>
         <Boxes label={t.length} value={length} onChange={setLength} options={Object.entries(t.lengths) as [Length, string][]} />
         <Boxes label={t.net} value={net} onChange={setNet} options={Object.entries(t.nets) as [Net, string][]} />
       </div>
@@ -26,8 +27,8 @@ export function Picker({ plans, lang, checked, site }: { plans: Plan[]; lang: La
         {off.length > 0 && <p className="wrap fine near">{t.near(off.map((o) => NAME[o]).join(lang === "hi" ? " और " : " and "), t.lengths[length])}</p>}
       </div>
       <div className="wrap acts">
-        <Share label={t.send} saved={t.saved} text={`${t.h1}\n${need}:\n${say(jio, 0)}\n${say(airtel, 1)}`}
-          card={{ title: t.h1, sub: need, sides: [jio, airtel].map((p, i) => ({ who: p.operator, name: NAME[p.operator], big: rupees(p.price), tag: both[i].text, win: both[i].win, line: lastsFor(p, lang) })), url: `${site}${path(lang)}`, brand: t.brand }} />
+        <Share label={t.send} saved={t.saved} text={`${t.who}\n${need}:\n${say(jio, 0)}\n${say(airtel, 1)}`}
+          card={{ title: t.who, sub: need, sides: [jio, airtel].map((p, i) => ({ who: p.operator, name: NAME[p.operator], big: rupees(p.price), tag: both[i].text, win: both[i].win, line: lastsFor(p, lang) })), url: `${site}${path(lang)}`, brand: t.brand }} />
         <p className="fine">{checked}</p>
       </div>
     </section>

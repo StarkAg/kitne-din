@@ -29,6 +29,7 @@ A scoreboard. On opening, the blue and red halves run into each other and recoil
 Same number of days: the lower price. Different days: the lower cost of 28 days, and the tag says so.
 
 ## Voice
+The first line says plainly what the site is for: "अपनी ज़रूरत का सही प्लान चुनो", then "Jio और Airtel का प्रचार हटाकर, सिर्फ़ दाम, दिन और डेटा।" The question "Jio या Airtel, सस्ता कौन?" stays on the share card.
 A friend in casual spoken Hindi ("लुट रहे हो?"), numbers exact, jokes only in verdicts, never in facts.
 
 ## Content
