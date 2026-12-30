@@ -1,7 +1,7 @@
 import { Khand, Mukta } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ABOUT, CHECK, LISTS, listCopy } from "@/lib/pages";
+import { ABOUT, CHECK, FIND, LISTS, listCopy } from "@/lib/pages";
 import { getData } from "@/lib/plans";
 import { path, type Lang } from "@/lib/site";
 import { T, day } from "@/lib/words";
@@ -23,6 +23,7 @@ export async function Shell({ lang, children }: { lang: Lang; children: ReactNod
               <Link className="wide" href={path(lang, "/jio-recharge-plans")}>Jio</Link>
               <Link className="wide" href={path(lang, "/airtel-recharge-plans")}>Airtel</Link>
               <Link className="wide" href={path(lang, "/calls-only-plans")}>{t.nav.calls}</Link>
+              <Link href={path(lang, `/${FIND}`)}>{t.find.nav}</Link>
               <Link href={path(lang, `/${CHECK}`)}>{t.nav.check}</Link>
               <LangLink lang={lang} name={t.other} />
             </nav>
@@ -38,6 +39,7 @@ export async function Shell({ lang, children }: { lang: Lang; children: ReactNod
               </a></div>
             <ul>{LISTS.map((l) => <li key={l.slug}><Link href={path(lang, `/${l.slug}`)}>{listCopy(l, plans, year, lang).name}</Link></li>)}</ul>
             <ul>
+              <li><Link href={path(lang, `/${FIND}`)}>{t.find.go}</Link></li>
               <li><Link href={path(lang, `/${CHECK}`)}>{t.checkH}</Link></li>
               <li><Link href={path(lang, `/${ABOUT}`)}>{t.trustMore}</Link></li>
               <li><a href="/data/plans.json">plans.json</a></li>

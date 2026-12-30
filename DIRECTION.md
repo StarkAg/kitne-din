@@ -28,6 +28,9 @@ A scoreboard. On opening, the blue and red halves run into each other and recoil
 ## Who wins
 Same number of days: the lower price. Different days: the lower cost of 28 days, and the tag says so.
 
+## Plan finder (`/find-my-plan`)
+One question at a time, big equal choices, and a counter of plans still left that flips down with every answer. The result is one block in the operator's colour, then what was asked against what the plan gives (tap an answer to change it), then the other plans, each with a short reason. Yellow only when the plan gives everything asked; otherwise the page says it is only the closest. The SIM somebody asked for is never swapped. Answers live in the address, so the back button works and a result can be sent.
+
 ## Voice
 The first line says plainly what the site is for: "अपनी ज़रूरत का सही प्लान चुनो", then "Jio और Airtel का प्रचार हटाकर, सिर्फ़ दाम, दिन और डेटा।" The question "Jio या Airtel, सस्ता कौन?" stays on the share card.
 A friend in casual spoken Hindi ("लुट रहे हो?"), numbers exact, jokes only in verdicts, never in facts.

@@ -94,7 +94,7 @@ export const LISTS: ListPage[] = [
     }),
   },
 ];
-export const ABOUT = "about-the-data", CHECK = "check-my-recharge";
+export const ABOUT = "about-the-data", CHECK = "check-my-recharge", FIND = "find-my-plan";
 export const listCopy = (page: ListPage, plans: Plan[], year: number, lang: Lang) => {
   const list = page.slug === "data-packs" ? plans.filter(page.test) : cheapest(plans.filter(page.test));
   return { list, ...page[lang](list, year) };

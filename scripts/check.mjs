@@ -36,9 +36,44 @@ for (const [name, to] of [["hi", "/"], ["en", "/en"]]) {
   await page.screenshot({ path: `${out}/menu-${name}.png` });
   await page.keyboard.press("Escape"); ok(await page.locator(".menu").count() === 0, `${name}: list closes on Escape`);
 }
+// The plan finder: tap through it, go back, change an answer, open a sent link, then every possible set of answers on a small phone.
+const sims = ["jio", "airtel", "both"], days = ["month", "season", "year", "any"], sets = [];
+for (const net of ["none", "little"]) for (const d of days) for (const s of sims) sets.push([net, d, s]);
+for (const net of ["daily", "heavy"]) for (const g of ["yes", "no"]) for (const d of days) for (const s of sims) for (const app of ["none", "hotstar", "netflix", "prime"]) sets.push([net, g, d, s, app]);
+await Promise.all([["hi", "/find-my-plan"], ["en", "/en/find-my-plan"]].map(async ([name, to]) => {
+  const page = await (await browser.newContext(phone)).newPage(), hash = () => new URL(page.url()).hash;
+  page.on("pageerror", (e) => bad.push(`finder ${name}: ${e.message}`));
+  await page.goto(base + to, { waitUntil: "networkidle" });
+  const fits = async (id) => ok(await page.evaluate(() => document.documentElement.scrollWidth <= 360 && [...document.querySelectorAll(".finder button,.finder h1,.finder h2,.found h1,.found td,.found th,.found .side>*")].every((x) => x.scrollWidth <= x.clientWidth + 2 || getComputedStyle(x).display === "inline")), `finder ${name} does not fit: ${id}`);
+  const tap = (i) => page.locator(".options button").nth(i).click();
+  for (const [i, pick] of [2, 0, 1, 2, 0].entries()) {
+    await page.waitForTimeout(500); await fits(`question ${i + 1}`);
+    ok(new Set(await page.locator(".options button").evaluateAll((l) => l.map((x) => x.offsetHeight))).size === 1, `finder ${name}: uneven choices, question ${i + 1}`);
+    ok(await page.locator(".options li").last().evaluate((x) => x.getBoundingClientRect().bottom <= innerHeight), `finder ${name}: choices below the screen, question ${i + 1}`);
+    await page.screenshot({ path: `${out}/finder-${name}-${i + 1}.png` }); await tap(pick);
+  }
+  await page.locator(".found").waitFor(); ok(hash() === "#daily.yes.season.both.none", `finder ${name}: address ${hash()}`);
+  ok(await page.evaluate(() => document.activeElement.tagName === "H1"), `finder ${name}: focus not on the result`);
+  await page.waitForTimeout(900); await page.screenshot({ path: `${out}/finder-${name}-result.png`, fullPage: true });
+  await page.goBack(); ok(await page.locator(".options").count() === 1 && hash() === "#daily.yes.season.both", `finder ${name}: phone back button`);
+  await tap(0); await page.locator(".wants button").nth(2).click(); ok(await page.locator(".options [aria-pressed=true]").count() === 1, `finder ${name}: old answer not marked`);
+  await tap(2); ok(hash() === "#daily.yes.year.both.none" && await page.locator(".found").count() === 1, `finder ${name}: changing one answer, ${hash()}`);
+  await page.reload({ waitUntil: "networkidle" }); ok(await page.locator(".found").count() === 1, `finder ${name}: sent link`);
+  await page.locator(".again button").click(); ok(await page.locator(".options li").count() === 4 && !hash(), `finder ${name}: start again`);
+  let near = 0; await page.waitForTimeout(400); // the router settles the address after a tap
+  for (const set of sets) {
+    await page.evaluate((h) => { location.hash = h; }, set.join(".")); await page.waitForFunction((n) => document.querySelectorAll(".wants button").length === n, set.length, { timeout: 5000 }).catch(() => {});
+    if (!await page.locator(".found").count()) { bad.push(`finder ${name}: no result for ${set.join(".")}, address ${hash()}`); continue; }
+    await page.waitForTimeout(70); /* Chrome drops address changes past 200 in 10 seconds */ await fits(set.join("."));
+    const got = await page.evaluate(() => ({ who: document.querySelector(".found .side").className, miss: document.querySelectorAll(".wants .miss").length, tagged: !!document.querySelector(".found em.win"), list: document.querySelectorAll(".choices")[0]?.querySelectorAll("tbody tr").length ?? 0 }));
+    const s = set[set.length === 3 ? 2 : 3]; near += got.miss > 0;
+    ok(got.tagged === !got.miss && got.list > 0 && (s === "both" || got.who.includes(s)), `finder ${name} ${set.join(".")}: ${JSON.stringify(got)}`);
+  }
+  console.log(`finder ${name}: ${sets.length} sets of answers, ${near} without an exact plan`);
+}));
 // Computer: the picture is saved.
 const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
-for (const [name, to] of [["hi", "/"], ["en", "/en"], ["plan", "/plans/airtel-1849"], ["check", "/check-my-recharge"]]) {
+for (const [name, to] of [["hi", "/"], ["en", "/en"], ["plan", "/plans/airtel-1849"], ["check", "/check-my-recharge"], ["finder", "/find-my-plan#daily.no.month.jio.netflix"]]) {
   const page = await desk.newPage(), res = await page.goto(base + to, { waitUntil: "networkidle" });
   if (res.status() !== 200) { bad.push(`${to} ${res.status()}`); continue; }
   if (name === "hi") ok(await page.locator(".send").first().evaluate((x) => x.getBoundingClientRect().bottom <= 900), "share button below the first screen");

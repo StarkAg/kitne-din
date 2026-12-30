@@ -51,6 +51,21 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover
 .button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:-3px}
 .send{background:var(--ink);color:#fff;border-color:var(--ink)}.send:hover{background:#33353d}
 
+.go{background:var(--ink);color:#fff;border-color:var(--ink)}.go:hover{background:#33353d}.go~.send{background:#fff;color:inherit}
+
+.finder{align-items:start}.finder h2:focus,.found h1:focus{outline:0}
+.count{display:flex;align-items:center;gap:14px;margin-top:28px;font-weight:700;font-size:22px;--card:var(--ink)}.count b{font:700 120px/1 var(--head);color:#fff;display:flex;gap:.035em}
+.steps{display:flex;align-items:center;gap:16px;font-size:15px;margin-bottom:10px;white-space:nowrap}.steps i{display:flex;gap:6px;flex:1}.steps u{flex:1;height:6px;border-radius:3px;background:var(--ink);opacity:.16}.steps .on{opacity:1}
+.options{display:grid;gap:8px;margin-top:16px}.options button{display:flex;flex-direction:column;justify-content:center;width:100%;min-height:76px;padding:9px 20px 7px;text-align:left;font:inherit;color:inherit;background:#fff;border:1.5px solid #14151a66;border-radius:6px;cursor:pointer}
+.options b{font:700 26px/1.15 var(--head)}.options span{font-size:16px;line-height:1.35;color:var(--soft)}.options button:hover{border-color:var(--ink);background:#f3f4f7}
+.options button[aria-pressed=true],.options button:active{background:var(--ink);color:#fff;border-color:var(--ink)}.options button[aria-pressed=true] span,.options button:active span{color:#fff}
+.textual{display:inline-flex;align-items:center;gap:6px;min-height:48px;margin-top:8px;padding:0 12px 0 0;font:inherit;font-weight:700;color:inherit;background:none;border:0;cursor:pointer}.textual:hover{text-decoration:underline}.textual svg,.wants svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.found .alone{margin-top:16px}
+.wants thead,.wants thead tr{display:grid}.wants thead tr{grid-template-columns:minmax(0,1fr) var(--mid) minmax(0,1fr);text-align:center}.wants thead th{font-size:15px;font-weight:500;color:var(--soft);padding:8px 0 4px}
+.wants tbody tr{min-height:48px}.wants button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.wants button:hover{text-decoration-thickness:2px}
+.wants svg{display:inline-block;vertical-align:-5px;margin-right:6px}.wants .miss{color:var(--airtel)}
+.found .band{margin-top:40px;padding-block:40px 0}.choices{margin-top:14px}.again{padding-top:32px;padding-bottom:0}
+
 .hero{padding-bottom:56px}
 .ticker{display:flex;height:56px;color:#fff;background:var(--ink)}.ticker+.band{border-top:0}
 .lane{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.run{display:flex;width:max-content;height:100%}
@@ -140,6 +155,8 @@ h3+*,.prose h2+*{margin-top:6px}.bouts h3+*{margin-top:0}.prose p{max-width:68ch
 .box{background:transparent;transition:color .12s,border-color .15s}.box[aria-pressed=true]{transition:color .12s .06s,background-color 0s .26s}}
 .lane{overflow:hidden}.run{animation:run 75s linear infinite}@keyframes run{to{transform:translateX(-50%)}}.run ul+ul{display:flex}
 .ticker.still .run,.lane:hover .run,.lane:focus-within .run{animation-play-state:paused}.ticker button{display:grid}
+.quiz>*{animation:next .28s cubic-bezier(.2,.8,.2,1) backwards}@keyframes next{from{transform:translateX(28px);opacity:0}}.options li{animation:next .28s calc(var(--o,0)*40ms + 40ms) cubic-bezier(.2,.8,.2,1) backwards}.options li:nth-child(2){--o:1}.options li:nth-child(3){--o:2}.options li:nth-child(4){--o:3}
+.steps u{transition:opacity .2s}.count .digit i{display:block;--t:calc(var(--i)*70ms + var(--k)*110ms);animation:gone 1ms calc(var(--t) + 160ms) both}
 .side em.win{will-change:transform}@keyframes stamp{from{transform:scale(1.9) rotate(-9deg);opacity:0}}
 }
 @media(max-width:1100px){.split{column-gap:40px}.ask h1{font-size:54px}.top nav{gap:22px}.nums dd{font-size:110px}}
@@ -156,6 +173,8 @@ h3+*,.prose h2+*{margin-top:6px}.bouts h3+*{margin-top:0}.prose p{max-width:68ch
 .nums{margin:12px 0 10px}.nums dd{font-size:92px}.nums dt,.verdict p,.faq dt{font-size:18px}.bouts li{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);padding:7px 0}.bouts a{font-size:24px;padding:9px 0 5px}
 .score>div{display:contents}.score .fine{order:3}
 .checker .split{padding-bottom:20px}.picker{max-width:none}.verdict strong{font-size:58px}.verdict p{margin-top:2px}
+.finder{row-gap:14px}.finder .lead{margin-top:4px}.count{margin-top:12px;font-size:17px;gap:10px}.count b{font-size:52px}.finder h1.h{font-size:34px!important}.finder h2.h{font-size:30px}.options{margin-top:10px}.options button{min-height:66px;padding:7px 14px 5px}.options b{font-size:23px}.options span{font-size:15px}
+.found h1.h{font-size:min(34px,8.7vw)!important}.found .band{margin-top:32px;padding-top:32px}
 .index{columns:1;margin-top:12px}.index a{grid-template-columns:1fr 70px 76px;min-height:56px}.index b{font-size:24px}
 .tools{gap:12px;margin:18px 0}.tools>div:not(.picker),.tools .picker{width:100%}
 .plans tbody th,.plans td{padding:10px 8px 8px 0}.plans tbody th{font-size:27px;width:25%}.plans tbody th>*{display:block}.plans tbody th small{display:block;font-size:15px;width:56px;padding:5px 0 3px;margin:0 0 7px}
@@ -164,5 +183,6 @@ h3+*,.prose h2+*{margin-top:6px}.bouts h3+*{margin-top:0}.prose p{max-width:68ch
 .foot{padding:40px 0 48px}.foot .wrap{grid-template-columns:1fr 1fr;gap:28px 24px}.foot .wrap>div{grid-column:1/-1}.foot li a{min-height:48px;line-height:1.25}
 .bone.half{height:200px;margin-top:16px}
 }
-@media(max-width:380px){.box{font-size:14px}.top nav{gap:14px;font-size:15px}}
+@media(max-width:380px){.box{font-size:14px}.top nav{gap:12px;font-size:15px}.brand{font-size:25px}}
+@media(max-width:350px){.top nav a:first-of-type,.top nav a:nth-last-child(3){display:none}}
 @media(forced-colors:active){.side strong{forced-color-adjust:none;color:CanvasText;--card:Canvas}.side .digit i,.nums.seen .digit i{display:none}.box[aria-pressed=true]{background:Highlight;color:HighlightText;forced-color-adjust:none}.side,.side em.win,.plans .low{border:2px solid CanvasText}}

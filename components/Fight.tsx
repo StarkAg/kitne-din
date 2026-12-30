@@ -46,5 +46,5 @@ export function Fight({ a, b, lang, over }: { a: Plan; b: Plan; lang: Lang; over
   );
 }
 
-export const Alone = ({ plan, lang, over, text }: { plan: Plan; lang: Lang; over: string; text: string }) =>
-  <div className="fight alone"><Side plan={plan} lang={lang} tag={{ text, win: true }} over={over} /></div>;
+export const Alone = ({ plan, lang, over, text, win = true }: { plan: Plan; lang: Lang; over: string; text: string; win?: boolean }) =>
+  <div className="fight alone"><Side plan={plan} lang={lang} tag={{ text, win }} over={over} /></div>;

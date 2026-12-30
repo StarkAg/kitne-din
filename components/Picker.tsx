@@ -1,6 +1,8 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { duel, type Length, type Net, type Plan } from "@/lib/pick";
+import { FIND } from "@/lib/pages";
 import { path, type Lang } from "@/lib/site";
 import { NAME, T, lastsFor, rupees } from "@/lib/words";
 import { Fight, tags } from "./Fight";
@@ -27,6 +29,7 @@ export function Picker({ plans, lang, checked, site }: { plans: Plan[]; lang: La
         {off.length > 0 && <p className="wrap fine near">{t.near(off.map((o) => NAME[o]).join(lang === "hi" ? " और " : " and "), t.lengths[length])}</p>}
       </div>
       <div className="wrap acts">
+        <Link className="button go" href={path(lang, `/${FIND}`)}>{t.find.go}</Link>
         <Share label={t.send} saved={t.saved} text={`${t.who}\n${need}:\n${say(jio, 0)}\n${say(airtel, 1)}`}
           card={{ title: t.who, sub: need, sides: [jio, airtel].map((p, i) => ({ who: p.operator, name: NAME[p.operator], big: rupees(p.price), tag: both[i].text, win: both[i].win, line: lastsFor(p, lang) })), url: `${site}${path(lang)}`, brand: t.brand }} />
         <p className="fine">{checked}</p>

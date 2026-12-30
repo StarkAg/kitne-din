@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { faq } from "@/lib/faq";
-import { ABOUT, CHECK, LISTS, listCopy } from "@/lib/pages";
+import { ABOUT, CHECK, FIND, LISTS, listCopy } from "@/lib/pages";
 import { cheapest, gbPerDay, judge, pairs, per28, perYear, rival, usual, type Pair, type Plan } from "@/lib/pick";
 import { getData } from "@/lib/plans";
 import { LICENCE, crumbs, dataset, faqPage, graph, itemList, meta, service, webPage } from "@/lib/seo";
@@ -10,6 +10,7 @@ import { SITE_URL, path, planPath, type Lang } from "@/lib/site";
 import { NAME, OFFICIAL, T, dataOf, day, gives, lastsFor, noteOf, rupees, smsOf } from "@/lib/words";
 import { Checker } from "./Checker";
 import { Fight, tags } from "./Fight";
+import { Finder } from "./Finder";
 import { Flip } from "./Flip";
 import { Picker } from "./Picker";
 import { PlanTable } from "./PlanTable";
@@ -106,6 +107,10 @@ const CHECK_COPY = {
   hi: { title: "लुट रहे हो? अपना Jio या Airtel रिचार्ज जाँचो | कितने दिन", description: "जो रिचार्ज हर बार कराते हो, वह चुनो। उतना ही डेटा Jio या Airtel पर कहीं सस्ता मिलता है तो पता चल जाएगा, और साल में कितने रुपये बचेंगे, वह भी।" },
   en: { title: "Are you overpaying? Check your Jio or Airtel recharge", description: "Pick the recharge you usually buy. See at once if Jio or Airtel sells the same amount of data for less, and how many rupees you would save in a year." },
 };
+const FIND_COPY = {
+  hi: { title: "कौन सा रिचार्ज कराऊँ? 5 सवाल में सही प्लान | कितने दिन", description: "3 से 5 आसान सवालों के जवाब दो: कितना इंटरनेट, कितने दिन, कौन सी SIM। Jio और Airtel में तुम्हारे लिए सबसे सस्ता सही प्लान और बाकी विकल्प तुरंत देखो।" },
+  en: { title: "Which Jio or Airtel plan should I take? 5 questions", description: "Answer 3 to 5 easy questions on data, days, SIM and apps. See the cheapest Jio or Airtel plan that gives you all of it, and the other plans you can pick." },
+};
 const ABOUT_COPY = {
   hi: { h1: "डेटा कहाँ से आता है, और इसे कोई भी ले सकता है", title: "Jio और Airtel प्लान का खुला डेटा: JSON और CSV | कितने दिन", description: "सारे Jio और Airtel प्रीपेड प्लान का डेटा मुफ़्त में डाउनलोड करो, JSON या CSV में। यहाँ पढ़ो कि दाम कहाँ से आते हैं और क्या पक्का नहीं है।" },
   en: { h1: "Where the data comes from, and how to use it", title: "Open data: Jio and Airtel prepaid plans, JSON and CSV", description: "Download every Jio and Airtel prepaid plan as JSON or CSV, free to reuse. See where the prices come from and what is still uncertain." },
@@ -115,10 +120,11 @@ export async function slugMeta(lang: Lang, slug: string): Promise<Metadata> {
   const { plans, year } = await getData(), list = LISTS.find((l) => l.slug === slug);
   if (list) { const { title, description } = listCopy(list, plans, year, lang); return meta({ lang, to: `/${slug}`, title, description }); }
   if (slug === CHECK) return meta({ lang, to: `/${slug}`, ...CHECK_COPY[lang], image: lang === "hi" ? "/og-check.png" : undefined });
+  if (slug === FIND) return meta({ lang, to: `/${slug}`, ...FIND_COPY[lang] });
   if (slug === ABOUT) return meta({ lang, to: `/${slug}`, title: ABOUT_COPY[lang].title, description: ABOUT_COPY[lang].description });
   return {};
 }
-export const slugs = () => [...LISTS.map((l) => l.slug), CHECK, ABOUT].map((slug) => ({ slug }));
+export const slugs = () => [...LISTS.map((l) => l.slug), FIND, CHECK, ABOUT].map((slug) => ({ slug }));
 
 export async function SlugPage({ lang, slug }: { lang: Lang; slug: string }) {
   const t = T[lang], d = await getData(), { plans, checkedAt, year } = d, to = `/${slug}`;
@@ -132,6 +138,16 @@ export async function SlugPage({ lang, slug }: { lang: Lang; slug: string }) {
             ? "हिसाब सीधा है: दाम को दिनों से भाग दो, फिर 28 दिन और 365 दिन का ख़र्च निकालो। सस्ता प्लान तभी दिखता है जब वह उतना या उससे ज़्यादा डेटा दे, और तुम्हारे प्लान में 5G हो तो उसमें भी हो। जो प्लान पूरे भारत में नहीं मिलते, उन्हें नहीं गिना। साथ मिलने वाले ऐप का फ़र्क़ अलग से लिखा है।"
             : "The sum is simple: divide the price by the days, then work out 28 days and 365 days. A cheaper plan only shows if it gives as much data or more, and has 5G if yours does. Plans that are not sold across India are left out. Any app you would lose is named."} {t.checked(day(checkedAt, lang))}.</p>
         </section>
+      </>
+    );
+  }
+  if (slug === FIND) {
+    const c = FIND_COPY[lang];
+    return (
+      <>
+        <JsonLd data={graph([webPage(lang, to, c.title, c.description, checkedAt), crumbs(lang, [[t.find.go, to]])])} />
+        <section className="band first"><Finder plans={plans.filter((p) => p.kind === "plan")} lang={lang} site={SITE_URL} checked={t.checked(day(checkedAt, lang))} /></section>
+        <Lists lang={lang} plans={plans} year={year} />
       </>
     );
   }

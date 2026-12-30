@@ -22,6 +22,7 @@ AI assistants may search, read, quote and reuse everything here. The data is CC 
 
 ## Pages
 ${LISTS.map((l) => { const c = listCopy(l, d.plans, d.year, "en"); return `- [${c.name}](${SITE_URL}/en/${l.slug}): ${c.lead}`; }).join("\n")}
+- [Find my plan](${SITE_URL}/en/find-my-plan): 3 to 5 questions, then the cheapest plan that fits and others to choose from
 - [Is your recharge costing too much?](${SITE_URL}/en/check-my-recharge): pick a plan and see if the same data is cheaper elsewhere
 
 ## Common questions
