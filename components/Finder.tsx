@@ -114,7 +114,7 @@ export function Finder({ plans, lang, site, checked }: { plans: Plan[]; lang: La
       <div className="wrap acts">
         <a className="button go" href={whose.buy} target="_blank" rel="noopener">{t.buy(whose.host)}</a>
         <Share label={t.send} saved={t.saved} text={`${f.mine}: ${NAME[p.operator]} ${rupees(p.price)}, ${lastsFor(p, lang)}, ${dataOf(p, lang)}.`}
-          card={{ title: f.mine, sub: list.map(wanted).slice(0, 3).join(", "), sides: [{ who: p.operator, name: NAME[p.operator], big: rupees(p.price), tag, win: exact, line: `${lastsFor(p, lang)}, ${dataOf(p, lang)}` }], url: `${site}${path(lang, "/find-my-plan")}`, brand: t.brand }} />
+          card={{ title: f.mine, sub: [`${f.names.net}: ${wanted("net")}`, answers.days !== "any" && wanted("days"), answers.app && answers.app !== "none" && wanted("app")].filter(Boolean).join(", "), sides: [{ who: p.operator, name: NAME[p.operator], big: rupees(p.price), tag, win: exact, line: `${lastsFor(p, lang)}, ${dataOf(p, lang)}` }], url: `${site}${path(lang, "/find-my-plan")}`, brand: t.brand }} />
         <p className="fine">{p.note && <><b>{t.note}:</b> {noteOf(p.note, lang)} </>}<Link href={planPath(lang, p.key)}>{f.more(`${NAME[p.operator]} ${rupees(p.price)}`)}</Link>. {checked}.</p>
       </div>
       {table(exact ? f.others : f.nearby, others)}
