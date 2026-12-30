@@ -59,9 +59,10 @@ for (const [q, test] of [["?operator=airtel", (p) => p.operator === "airtel"], [
 const cheap = await ask("?group=plan&sort=cost&limit=5"); ok(cheap.count === 5 && cheap.plans.every((p, i, l) => !i || p.costPer28Days >= l[i - 1].costPer28Days), "api: sort by cost");
 for (const q of ["?operator=bsnl", "?max_price=abc", "?nope=1"]) { const r = await ask(q); ok(r.status === 400 && r.error, `api ${q} gave ${r.status}`); }
 const map = await (await fetch(`${base}/sitemap.xml`)).text(), urls = [...new Set([...map.matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]).pathname))], titles = new Map();
-await Promise.all(urls.map(async (to) => {
+const queue = [...urls], read = async (to) => {
   const r = await fetch(base + to), html = await r.text(), title = html.match(/<title>([^<]*)/)?.[1] ?? "", text = html.match(/name="description" content="([^"]*)/)?.[1] ?? "";
   ok(r.status === 200, `${to} ${r.status}`); ok(title.length > 10 && title.length <= 60, `${to} title ${title.length}: ${title}`); ok(text.length >= 120 && text.length <= 158, `${to} description ${text.length}: ${text}`);
   ok(!titles.has(title), `${to} same title as ${titles.get(title)}`); titles.set(title, to);
-}));
+};
+await Promise.all(Array.from({ length: 16 }, async () => { while (queue.length) await read(queue.shift()); }));
 console.log(`${urls.length} pages read`); console.log(bad.length ? `PROBLEMS\n${bad.join("\n")}` : "ALL GOOD"); process.exit(bad.length ? 1 : 0);

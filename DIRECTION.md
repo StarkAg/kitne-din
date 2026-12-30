@@ -23,7 +23,7 @@ The two colour halves and the prices. Nothing decorative.
 1. Who is cheaper for what I need? (picker) 2. Who wins overall? (scoreboard) 3. Am I being overcharged? (checker) 4. Show me all of them (lists) 5. My other questions (FAQ) 6. Can I trust this? (date, open data)
 
 ## Signature
-Changing a choice restarts the match. The new prices rise into both halves (340ms), then the yellow tag stamps down on the cheaper one (300ms, 200ms later). Reduced motion and no JavaScript: the same result, still.
+A scoreboard. On opening, the blue and red halves run into each other and recoil (560ms). Every price sits on split-flap cards: three old digits fall away before the real one (160ms each, digits 90ms apart), then the yellow tag stamps down on the cheaper side. Changing a choice slides the black marker to it, flips the prices again and slides in only the facts that changed. The scores further down flip when they come into view. A strip of the cheapest plans runs under the match; it stops on hover, focus, its own button and off screen. Reduced motion, High Contrast and no JavaScript: the same result, still.
 
 ## Who wins
 Same number of days: the lower price. Different days: the lower cost of 28 days, and the tag says so.

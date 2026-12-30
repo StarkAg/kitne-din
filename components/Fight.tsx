@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { against, per28, type Plan } from "@/lib/pick";
 import { planPath, type Lang } from "@/lib/site";
+import { Flip } from "./Flip";
 import { NAME, T, dataOf, lastsFor, rupees, smsOf } from "@/lib/words";
 
 /** What each half says about its price: [left, right]. The yellow tag only ever goes on the cheaper one. */
@@ -16,7 +17,7 @@ function Side({ plan, lang, tag, over }: { plan: Plan; lang: Lang; tag: { text: 
     <Link className={`side ${plan.operator}`} href={planPath(lang, plan.key)}>
       {over && <small>{over}</small>}
       <span className="who">{NAME[plan.operator]}</span>
-      <strong key={plan.key} className={plan.price >= 1000 ? "long" : undefined}>{rupees(plan.price)}</strong>
+      <strong key={plan.key} className={plan.price >= 1000 ? "long" : undefined}><Flip text={rupees(plan.price)} /></strong>
       <em key={plan.key + tag.text} className={[tag.win && "win", tag.text.length > 12 && "long"].filter(Boolean).join(" ") || undefined}>{tag.text}</em>
     </Link>
   );
@@ -39,7 +40,7 @@ export function Fight({ a, b, lang, over }: { a: Plan; b: Plan; lang: Lang; over
       </div>
       <table className="rows wrap">
         <thead className="unseen"><tr><th scope="col">{NAME[a.operator]} {rupees(a.price)}</th><td /><th scope="col">{NAME[b.operator]} {rupees(b.price)}</th></tr></thead>
-        <tbody>{rows.map(([name, of]) => <tr key={name}><td>{of(a)}</td><th scope="row">{name}</th><td>{of(b)}</td></tr>)}</tbody>
+        <tbody>{rows.map(([name, of]) => <tr key={name}><td key={`a ${of(a)}`}>{of(a)}</td><th key="name" scope="row">{name}</th><td key={`b ${of(b)}`}>{of(b)}</td></tr>)}</tbody>
       </table>
     </>
   );

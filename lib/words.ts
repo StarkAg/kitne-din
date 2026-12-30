@@ -101,6 +101,7 @@ export const T = {
     notOurs: "यह साइट Jio या Airtel की नहीं है, और यहाँ कोई रिचार्ज नहीं होता। दाम बदल सकते हैं।",
     missing: "यह पन्ना नहीं मिला", missingP: "हो सकता है यह प्लान बंद हो गया हो। नया चुन लो।", back: "प्लान चुनो",
     pack: "डेटा पैक",
+    ticker: "28 दिन में सबसे सस्ते प्लान", stop: "चलती पट्टी रोको", go: "पट्टी चलाओ", madeBy: "StarkAg ने बनाया, GitHub पर देखो",
   },
   en: {
     brand: "Kitne Din", other: "हिन्दी",
@@ -138,6 +139,7 @@ export const T = {
     notOurs: "This site is not run by Jio or Airtel and sells no recharges. Prices can change.",
     missing: "This page does not exist", missingP: "The plan may have been withdrawn. Pick a new one.", back: "Pick a plan",
     pack: "data pack",
+    ticker: "Cheapest plans per 28 days", stop: "Stop the moving strip", go: "Start the moving strip", madeBy: "Made by StarkAg on GitHub",
   },
 };
 export type Words = (typeof T)["hi"];

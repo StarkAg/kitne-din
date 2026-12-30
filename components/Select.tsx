@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 
 export type Choice = { value: string; name: string; detail?: string };
 
@@ -59,7 +59,7 @@ export function Boxes<V extends string>({ label, options, value, onChange }: { l
   return (
     <div role="group" aria-labelledby={id}>
       <span className="label" id={id}>{label}</span>
-      <div className="boxes">
+      <div className="boxes" style={{ "--n": options.length, "--at": options.findIndex(([v]) => v === value) } as CSSProperties}>
         {options.map(([v, name]) => <button key={v} type="button" className="box" aria-pressed={v === value} onClick={() => onChange(v)}>{name}</button>)}
       </div>
     </div>

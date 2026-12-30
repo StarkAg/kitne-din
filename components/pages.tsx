@@ -10,10 +10,13 @@ import { SITE_URL, path, planPath, type Lang } from "@/lib/site";
 import { NAME, OFFICIAL, T, dataOf, day, gives, lastsFor, noteOf, rupees, smsOf } from "@/lib/words";
 import { Checker } from "./Checker";
 import { Fight, tags } from "./Fight";
+import { Flip } from "./Flip";
 import { Picker } from "./Picker";
 import { PlanTable } from "./PlanTable";
+import { Seen } from "./Seen";
 import { Share } from "./Share";
 import { JsonLd } from "./Shell";
+import { Ticker } from "./Ticker";
 
 const cost = (p: Plan, lang: Lang) => (lang === "hi" ? `${T.hi.string}\u00a0${rupees(per28(p))}` : `${rupees(per28(p))} ${T.en.string}`);
 
@@ -25,9 +28,9 @@ function Score({ rows, lang, checkedAt }: { rows: Pair[]; lang: Lang; checkedAt:
     <section className="band"><div className="wrap split score">
       <div>
         <h2 className="h">{t.score(rows.length)}</h2>
-        <dl className="nums">
-          <div className="jio"><dt>Jio</dt><dd>{jio}</dd></div><div><dt>{t.equal}</dt><dd>{same}</dd></div><div className="airtel"><dt>Airtel</dt><dd>{airtel}</dd></div>
-        </dl>
+        <Seen className="nums">
+          <div className="jio"><dt>Jio</dt><dd><Flip text={String(jio)} /></dd></div><div><dt>{t.equal}</dt><dd><Flip text={String(same)} /></dd></div><div className="airtel"><dt>Airtel</dt><dd><Flip text={String(airtel)} /></dd></div>
+        </Seen>
         <p className="fine">{t.scoreNote(day(checkedAt, lang))}</p>
       </div>
       <ul className="bouts">{rows.map((r) => (
@@ -55,6 +58,12 @@ function Lists({ lang, plans, year, not }: { lang: Lang; plans: Plan[]; year: nu
   );
 }
 
+/** For the ticker: the plans that cost least for 28 days, Jio and Airtel in turn. */
+const running = (plans: Plan[]) => {
+  const best = cheapest(plans.filter(usual)), [jio, airtel] = (["jio", "airtel"] as const).map((o) => best.filter((p) => p.operator === o).slice(0, 7));
+  return jio.flatMap((p, i) => [p, airtel[i]]).filter(Boolean);
+};
+
 // Home
 
 const HOME = {
@@ -70,6 +79,7 @@ export async function Home({ lang }: { lang: Lang }) {
     <>
       <JsonLd data={graph([webPage(lang, "/", title, description, checkedAt), faqPage(lang, questions)])} />
       <Picker plans={real} lang={lang} checked={t.checked(day(checkedAt, lang))} site={SITE_URL} />
+      <Ticker label={t.ticker} stop={t.stop} go={t.go} items={running(real).map((p) => ({ href: planPath(lang, p.key), who: p.operator, name: `${NAME[p.operator]} ${rupees(p.price)}`, text: `${lastsFor(p, lang)}, ${cost(p, lang)}` }))} />
       <Score rows={pairs(plans)} lang={lang} checkedAt={checkedAt} />
       <section className="band"><Checker plans={real} lang={lang} site={SITE_URL} /></section>
       <Lists lang={lang} plans={plans} year={year} />

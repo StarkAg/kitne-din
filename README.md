@@ -1,5 +1,7 @@
 # Kitne Din
 
+Made by [StarkAg](https://github.com/StarkAg).
+
 Jio or Airtel, who is cheaper? Every prepaid recharge in India, compared by how long it lasts. Hindi first, English at `/en`.
 
 - Next.js site, plan data in Convex. `convex/crons.ts` reads jio.com and airtel.in once a week.
